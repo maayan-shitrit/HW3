@@ -16,12 +16,11 @@ public class PacmanPlayer extends PacmanGameObject {
 
 	// TODO (Question 12): remove this field. The InventoryComponent should be added to the
 	// player like any other component, and looked up when it is needed.
-	private InventoryComponent inventoryComponent = new InventoryComponent();
 
 	public PacmanPlayer(PacmanGridComponent initialPosition) {
 		super(initialPosition);
 		addComponent(new ImageComponent("player", DEPTH));
-		// TODO (Question 12): add an InventoryComponent to the player
+		addComponent(new InventoryComponent());
 	}
 
 	@Override
@@ -49,7 +48,8 @@ public class PacmanPlayer extends PacmanGameObject {
 		else if (other instanceof PacmanBonus) {
 			PacmanBonus bonus = (PacmanBonus) other;
 			// TODO (Question 12): look the InventoryComponent up, instead of using the field
-			Inventory inventory = inventoryComponent.getInventory();
+			InventoryComponent inventoryComponent = getComponent(InventoryComponent.class);
+    		Inventory inventory = inventoryComponent.getInventory();
 
 			// Collect the bonus only if we can still carry it
 			if (inventory.getTotalWeight() + bonus.getWeight() <= inventoryComponent.getMaxWeight()) {
@@ -58,11 +58,6 @@ public class PacmanPlayer extends PacmanGameObject {
 				addScore(bonus.bonusScore);
 			}
 		}
-	}
-
-	// TODO (Question 12): remove this method
-	public InventoryComponent getInventoryComponent() {
-		return inventoryComponent;
 	}
 
 	public void addScore(int bonus) {
